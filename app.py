@@ -80,7 +80,7 @@ input::placeholder {
 [data-testid="stDataFrame"],
 [data-testid="stTable"] {
     background: #1B1B2B !important;
-    color: #FFFFFF !important;
+    color: #FFF4CC !important;
     border: 1px solid #7952D6 !important;
 }
 
