@@ -47,7 +47,7 @@ st.markdown("""
 [data-baseweb="input"] input {
     background: #252538 !important;
     color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFF9C4 !important;
     border: 1px solid #7952D6 !important;
 }
 
