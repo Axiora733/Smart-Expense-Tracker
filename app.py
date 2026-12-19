@@ -289,7 +289,8 @@ elif page == "Add Transaction":
 
            transaction_date = st.date_input("Date", format="DD/MM/YYYY") 
 
-            description = st.text_input("Description",
+                description = st.text_input(
+                    "Description",
                 placeholder="Enter transaction details"
             )
 
