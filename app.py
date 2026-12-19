@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -10,84 +9,86 @@ st.set_page_config(
     layout="wide"
 )
 
-# COMPACT DARK PURPLE DESIGN
+# DARK PURPLE DESIGN
 st.markdown("""
 <style>
 /* Main theme */
-.stApp,
-[data-testid="stAppViewContainer"] {
-    background: #10101A !important;
-    color: #FFFFFF !important;
+.stApp {
+    background: #10101A;
+    color: #FFFFFF;
 }
 
-[data-testid="stHeader"],
-[data-testid="stToolbar"] {
-    background: #10101A !important;
-}
-
-[data-testid="stHeader"] button,
-[data-testid="stHeader"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-}
-
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #191927 !important;
+    background: #191927;
 }
 
 [data-testid="stSidebar"] * {
     color: #FFFFFF !important;
 }
 
+/* Input fields */
 .stTextInput input,
 .stNumberInput input,
 .stDateInput input,
 [data-baseweb="input"] input {
-    background: #252538 !important;
+    background-color: #252538 !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
+/* Dropdowns */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background: #252538 !important;
-    color: #FFFFFF !important;
+    background-color: #252538 !important;
     border: 1px solid #7952D6 !important;
 }
 
-[data-testid="stSelectbox"] * {
+[data-testid="stSelectbox"] [data-baseweb="select"] * {
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
+/* Dropdown menu */
 [data-baseweb="popover"],
-[data-baseweb="menu"] {
-    background: #252538 !important;
+[data-baseweb="menu"],
+[data-baseweb="menu"] [role="option"] {
+    background-color: #252538 !important;
     color: #FFFFFF !important;
 }
 
+/* Date picker */
+[data-testid="stDateInput"] input {
+    background-color: #252538 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Input labels */
 label, label p {
     color: #FFFFFF !important;
 }
 
+/* Table */
 [data-testid="stDataFrame"] {
     background: #1B1B2B !important;
+    border: 1px solid #7952D6 !important;
 }
 
-[data-testid="stMetric"] {
-    background: #252538 !important;
-    color: #FFFFFF !important;
-}
-
-[data-testid="stMetric"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-}
-
+/* Buttons */
 .stButton button,
 .stFormSubmitButton button,
 .stDownloadButton button {
     background: #7952D6 !important;
     color: #FFFFFF !important;
+    border: none !important;
+}
+
+/* Header */
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stAppViewContainer"] {
+    background: #10101A !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -139,7 +140,7 @@ if page == "Dashboard":
     savings = income - expenses
     savings_rate = savings / income * 100 if income > 0 else 0
 
-    # FOUR SUMMARY CARDS
+    # SUMMARY CARDS
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric("Total Income", f"₹{income:,.2f}")
@@ -278,6 +279,7 @@ elif page == "Add Transaction":
         with col2:
 
             transaction_date = st.date_input("Date")
+
             description = st.text_input(
                 "Description",
                 placeholder="Enter transaction details"
@@ -356,7 +358,6 @@ elif page == "Transaction History":
         st.subheader("Export Transactions")
 
         export_df = display_df.drop(columns=["id"])
-
         csv = export_df.to_csv(index=False).encode("utf-8")
 
         st.download_button(
