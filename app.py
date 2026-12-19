@@ -84,6 +84,17 @@ label, label p {
     color: #FFFFFF !important;
     border: none !important;
 }
+[data-testid="stHeader"] {
+    background: #10101A !important;
+}
+
+[data-testid="stToolbar"] {
+    background: #10101A !important;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: #10101A !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
