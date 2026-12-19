@@ -287,7 +287,7 @@ elif page == "Add Transaction":
 
         with col2:
 
-            transaction_date = st.date_input("Date")
+           transaction_date = st.date_input("Date", format="DD/MM/YYYY") 
 
             description = st.text_input(
                 "Description",
