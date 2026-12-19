@@ -12,35 +12,48 @@ st.set_page_config(
 # DARK PURPLE DESIGN
 st.markdown("""
 <style>
-/* Main theme */
-.stApp {
-    background: #10101A;
+
+/* Main background and font */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: #10101A !important;
+    color: #FFFFFF !important;
+}
+
+/* All headings and text */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp small {
     color: #FFFFFF;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background: #191927;
+    background: #191927 !important;
 }
 
 [data-testid="stSidebar"] * {
     color: #FFFFFF !important;
 }
 
-/* Input fields */
-.stTextInput input,
-.stNumberInput input,
-.stDateInput input,
+/* Text, number and date inputs */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input,
 [data-baseweb="input"] input {
-    background-color: #252538 !important;
+    background: #252538 !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
-/* Dropdowns */
+/* Dropdown boxes - including transaction history */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #252538 !important;
+    background: #252538 !important;
     border: 1px solid #7952D6 !important;
 }
 
@@ -49,29 +62,25 @@ st.markdown("""
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Dropdown menu */
+/* Dropdown options */
 [data-baseweb="popover"],
 [data-baseweb="menu"],
-[data-baseweb="menu"] [role="option"] {
-    background-color: #252538 !important;
+[role="option"] {
+    background: #252538 !important;
     color: #FFFFFF !important;
 }
 
-/* Date picker */
-[data-testid="stDateInput"] input {
-    background-color: #252538 !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+/* Input placeholders */
+input::placeholder {
+    color: #B8B5C9 !important;
+    -webkit-text-fill-color: #B8B5C9 !important;
 }
 
-/* Input labels */
-label, label p {
-    color: #FFFFFF !important;
-}
-
-/* Table */
-[data-testid="stDataFrame"] {
+/* Transaction history table */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
     background: #1B1B2B !important;
+    color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
@@ -86,10 +95,10 @@ label, label p {
 
 /* Header */
 [data-testid="stHeader"],
-[data-testid="stToolbar"],
-[data-testid="stAppViewContainer"] {
+[data-testid="stToolbar"] {
     background: #10101A !important;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
