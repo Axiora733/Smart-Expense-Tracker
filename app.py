@@ -14,102 +14,80 @@ st.set_page_config(
 st.markdown("""
 <style>
 /* Main theme */
-.stApp {
-    background: #10101A;
-    color: #FFFFFF;
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: #10101A !important;
+    color: #FFFFFF !important;
 }
 
-/* Sidebar */
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+    background: #10101A !important;
+}
+
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
 [data-testid="stSidebar"] {
-    background: #191927;
+    background: #191927 !important;
 }
 
 [data-testid="stSidebar"] * {
     color: #FFFFFF !important;
 }
 
-/* All input fields */
 .stTextInput input,
 .stNumberInput input,
 .stDateInput input,
 [data-baseweb="input"] input {
-    background-color: #252538 !important;
+    background: #252538 !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
-/* Dropdowns */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #252538 !important;
+    background: #252538 !important;
+    color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
-[data-testid="stSelectbox"] [data-baseweb="select"] * {
+[data-testid="stSelectbox"] * {
     color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Dropdown menu */
 [data-baseweb="popover"],
-[data-baseweb="menu"],
-[data-baseweb="menu"] [role="option"] {
-    background-color: #252538 !important;
+[data-baseweb="menu"] {
+    background: #252538 !important;
     color: #FFFFFF !important;
 }
 
-/* Date picker */
-[data-testid="stDateInput"] input {
-    background-color: #252538 !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-}
-
-/* Input labels */
 label, label p {
     color: #FFFFFF !important;
 }
 
-/* Table */
 [data-testid="stDataFrame"] {
     background: #1B1B2B !important;
-    border: 1px solid #7952D6 !important;
 }
 
-/* Buttons */
+[data-testid="stMetric"] {
+    background: #252538 !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stMetric"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
 .stButton button,
 .stFormSubmitButton button,
 .stDownloadButton button {
     background: #7952D6 !important;
     color: #FFFFFF !important;
-    border: none !important;
-}
-[data-testid="stHeader"] {
-    background: #10101A !important;
-}
-
-[data-testid="stToolbar"] {
-    background: #10101A !important;
-}
-
-[data-testid="stAppViewContainer"] {
-    background: #10101A !important;
-}
-/* Streamlit header and toolbar */
-[data-testid="stHeader"] {
-    background-color: #10101A !important;
-}
-
-[data-testid="stHeader"] button,
-[data-testid="stHeader"] button svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-}
-
-/* Dashboard metric icons */
-[data-testid="stMetric"] svg {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
