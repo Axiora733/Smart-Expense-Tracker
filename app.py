@@ -95,7 +95,22 @@ label, label p {
 [data-testid="stAppViewContainer"] {
     background: #10101A !important;
 }
+/* Streamlit header and toolbar */
+[data-testid="stHeader"] {
+    background-color: #10101A !important;
+}
 
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] button svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Dashboard metric icons */
+[data-testid="stMetric"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
