@@ -95,18 +95,7 @@ label, label p {
 [data-testid="stAppViewContainer"] {
     background: #10101A !important;
 }
-[data-testid="stHeader"] button,
-[data-testid="stToolbar"] button,
-[data-testid="stDecoration"] {
-    color: #FFFFFF !important;
-    fill: #FFFFFF !important;
-}
 
-[data-testid="stHeader"] svg,
-[data-testid="stToolbar"] svg {
-    color: #FFFFFF !important;
-    fill: currentColor !important;
-}
 </style>
 """, unsafe_allow_html=True)
 
