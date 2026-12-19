@@ -13,200 +13,33 @@ st.set_page_config(
 # COMPACT DARK PURPLE DESIGN
 st.markdown("""
 <style>
-
-/* Main page */
+/* Main theme */
 .stApp {
-    background-color: #10101A;
+    background: #10101A;
     color: #FFFFFF;
-}
-
-.block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 1rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 100%;
-}
-
-/* Reduce vertical gaps */
-div[data-testid="stVerticalBlock"] {
-    gap: 1rem;
-}
-
-h1 {
-    font-size: 30px !important;
-    margin-bottom: 0 !important;
-    color: #FFFFFF !important;
-}
-
-h2, h3, h4 {
-    color: #FFFFFF !important;
-    margin-top: 0.3rem !important;
-    margin-bottom: 0.3rem !important;
-}
-
-p {
-    color: #E0DFEC;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #191927;
-    border-right: 1px solid #35354B;
+    background: #191927;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F1F0FA !important;
-}
-
-/* Captions */
-[data-testid="stCaptionContainer"] p {
-    color: #C2C0D3 !important;
-    margin-bottom: 0 !important;
-}
-
-/* Metric cards */
-[data-testid="stMetric"] {
-    background: linear-gradient(135deg, #292443, #222237);
-    padding: 18px;
-    border-radius: 13px;
-    border: 1px solid #514477;
-    min-height: 115px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #D5CFF0 !important;
-    font-size: 14px !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #C4A7FF !important;
-    font-size: 23px !important;
-    font-weight: 700 !important;
-}
-
-/* Input labels */
-.stTextInput label,
-.stNumberInput label,
-.stSelectbox label,
-.stDateInput label {
     color: #FFFFFF !important;
-    font-weight: 600 !important;
 }
 
-/* Input fields */
+/* All input fields */
 .stTextInput input,
 .stNumberInput input,
-.stDateInput input {
+.stDateInput input,
+[data-baseweb="input"] input {
     background-color: #252538 !important;
     color: #FFFFFF !important;
-    border: 1px solid #62518B !important;
-}
-
-/* Dropdown */
-.stSelectbox div[data-baseweb="select"] > div {
-    background-color: #252538 !important;
-    color: #FFFFFF !important;
-    border-color: #62518B !important;
-}
-
-/* Buttons */
-.stButton > button,
-.stFormSubmitButton > button,
-.stDownloadButton > button {
-    background: #7952D6;
-    color: #FFFFFF !important;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover,
-.stDownloadButton > button:hover {
-    background: #9B72F2;
-    color: #FFFFFF !important;
-}
-
-/* Form */
-[data-testid="stForm"] {
-    background-color: #1B1B2B;
-    border: 1px solid #39394F;
-    border-radius: 12px;
-    padding: 15px;
-}
-
-/* Tables */
-[data-testid="stDataFrame"] {
-    border: 1px solid #44445D;
-    border-radius: 9px;
-}
-
-/* Alerts */
-[data-testid="stAlert"] {
-    background-color: #252538;
-    color: #FFFFFF;
-    border-radius: 9px;
-}
-
-/* Dividers */
-hr {
-    border-color: #39394F !important;
-    margin: 0.7rem 0 !important;
-}
-
-/* Progress */
-.stProgress > div > div > div {
-    background-color: #A78BFA;
-}
-
-/* Remove excess header space */
-header[data-testid="stHeader"] {
-    background: transparent;
-    height: 2rem;
-}
-/* Purple dropdown and date input styling */
-div[data-baseweb="select"] > div {
-    background-color: #252538 !important;
-    border: 1px solid #7952D6 !important;
-    color: white !important;
-}
-
-div[data-baseweb="select"] span {
-    color: white !important;
-}
-
-div[data-baseweb="popover"] {
-    background-color: #252538 !important;
-}
-
-div[data-baseweb="menu"] {
-    background-color: #252538 !important;
-}
-
-div[data-baseweb="menu"] * {
-    color: white !important;
-}
-
-div[data-testid="stDateInput"] input {
-    background-color: #252538 !important;
-    color: white !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid #7952D6 !important;
 }
 
-/* Transaction history table */
-[data-testid="stDataFrame"] {
-    background-color: #1B1B2B !important;
-    border: 1px solid #7952D6 !important;
-}
-
-/* Delete transaction dropdown */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background-color: #252538 !important;
-    color: white !important;
-    border: 1px solid #7952D6 !important;
-}
-/* Transaction Type, Category and Select Transaction */
+/* Dropdowns */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
     background-color: #252538 !important;
     border: 1px solid #7952D6 !important;
@@ -214,39 +47,42 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
 
 [data-testid="stSelectbox"] [data-baseweb="select"] * {
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Dropdown options */
-[data-baseweb="popover"] {
-    background-color: #252538 !important;
-}
-
-[data-baseweb="menu"] {
-    background-color: #252538 !important;
-}
-
+/* Dropdown menu */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
 [data-baseweb="menu"] [role="option"] {
     background-color: #252538 !important;
     color: #FFFFFF !important;
 }
 
-[data-baseweb="menu"] [role="option"]:hover {
-    background-color: #49366F !important;
-}
-
-/* Date input */
+/* Date picker */
 [data-testid="stDateInput"] input {
     background-color: #252538 !important;
     color: #FFFFFF !important;
-    border: 1px solid #7952D6 !important;
-    border-radius: 6px !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Transaction History table */
+/* Input labels */
+label, label p {
+    color: #FFFFFF !important;
+}
+
+/* Table */
 [data-testid="stDataFrame"] {
-    background-color: #1B1B2B !important;
+    background: #1B1B2B !important;
     border: 1px solid #7952D6 !important;
-    border-radius: 9px !important;
+}
+
+/* Buttons */
+.stButton button,
+.stFormSubmitButton button,
+.stDownloadButton button {
+    background: #7952D6 !important;
+    color: #FFFFFF !important;
+    border: none !important;
 }
 </style>
 """, unsafe_allow_html=True)
