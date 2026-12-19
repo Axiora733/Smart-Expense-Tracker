@@ -98,7 +98,19 @@ input::placeholder {
 [data-testid="stToolbar"] {
     background: #10101A !important;
 }
+.stApp p,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp span {
+    color: #FFFFFF !important;
+}
 
+.stApp input {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
